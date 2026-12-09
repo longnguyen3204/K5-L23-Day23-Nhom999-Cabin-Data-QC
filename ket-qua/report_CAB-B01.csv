@@ -31,3 +31,23 @@ hoso,P002,split,ro_ri_nguoi,cao,Ô 3,"train: 1 clip, test: cab_2094.mp4,cab_2177
 hoso,ma_tran,khau_trang|dem_ir,o_thieu,tb,Ô 1,7 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,0 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,8 clip thật < mục tiêu 10
+dms,cab_1001,286-348,su_kien_vs_frame,cao,DMS,row 3: yawn khong khop nhan mouth
+dms,cab_1001,226-288,frame_thieu_su_kien,cao,DMS,"mouth=yawn lien tuc 63 frame, thieu yawn"
+dms,cab_1002,120-269,frame_thieu_su_kien,cao,DMS,"gaze=phone lien tuc 150 frame, thieu phone"
+dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,"eye=closed lien tuc 48 frame, thieu eyes_closed"
+dms,cab_1004,300,gia_tri_khong_hop_le,cao,DMS,frame 300: gaze=''
+dms,cab_1004,301,gia_tri_khong_hop_le,cao,DMS,frame 301: gaze=''
+dms,cab_1004,302,gia_tri_khong_hop_le,cao,DMS,frame 302: gaze=''
+dms,cab_1004,303,gia_tri_khong_hop_le,cao,DMS,frame 303: gaze=''
+dms,cab_1004,304,gia_tri_khong_hop_le,cao,DMS,frame 304: gaze=''
+dms,cab_1004,70-109,su_kien_vs_frame,cao,DMS,row 6: eyes_closed khong khop nhan eye
+dms,cab_1005,141-146,su_kien_vs_frame,cao,DMS,row 8: eyes_closed khong khop nhan eye
+dms,cab_1007,156-194,su_kien_vs_frame,cao,DMS,row 10: eyes_closed khong khop nhan eye
+dms,cab_1007,156-185,chong_lan,tb,DMS,event rows 9/10: eyes_closed/eyes_closed
+dms,cab_1003,154-171,ear_vs_nhan,tb,DMS x Bai 3,mattrai: EAR duoi 45% baseline open cua clip (0.210)
+dms,cab_1004,92-109,ear_vs_nhan,tb,DMS x Bai 3,mattrai: EAR duoi 45% baseline open cua clip (0.298)
+dms,cab_1004,92-109,ear_vs_nhan,tb,DMS x Bai 3,matphai: EAR duoi 45% baseline open cua clip (0.303)
+dms,cab_1002,30-60,dao_trai_phai,cao,Bai 3,"dao theo anh: longmay,mat"
+dms,cab_1005,200-209,trung_point_id,cao,Bai 3,point_id lap: [20]
+dms,cab_1006,20-80,thieu_skeleton,cao,Bai 3,skeleton khong co diem: longmayphai
+dms,cab_1006,220-230,occ_va_out,cao,Bai 3,point [27]: occluded va outside

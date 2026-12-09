@@ -137,21 +137,24 @@ def todo5_bai3_cau_truc(L, flag, gop_frame):
         reversed_lr = defaultdict(list)
         for frame, points in groups:
             seen = defaultdict(list)
+            present_skeletons = set()
             for point in points:
                 try:
                     pid = int(point["point_id"])
                 except (ValueError, KeyError):
                     continue
-                seen[pid].append(point)
+                group = point.get("group", "")
+                seen[(group, pid)].append(point)
+                skeleton = point.get("skeleton", "")
+                if skeleton:
+                    present_skeletons.add(skeleton)
                 if point.get("occluded") == "1" and point.get("outside") == "1":
                     contradictory[frame].append(pid)
-            for pid, entries in seen.items():
+            for (_, pid), entries in seen.items():
                 if len(entries) > 1:
                     duplicate_frames[frame].append(pid)
-            present = set(seen)
-            for skeleton, point_ids in SKELETON.items():
-                # A skeleton is wholly missing only when none of its point rows exist.
-                if not (present & set(point_ids)):
+            for skeleton in SKELETON:
+                if skeleton not in present_skeletons:
                     missing_frames[frame].append(skeleton)
             means = {}
             for skeleton in ("mattrai", "matphai", "longmaytrai", "longmayphai"):
