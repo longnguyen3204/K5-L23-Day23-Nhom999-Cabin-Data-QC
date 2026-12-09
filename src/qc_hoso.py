@@ -1,7 +1,8 @@
-"""qc_hoso.py — TODO-1, TODO-2 (phần hồ sơ). Phụ trách: Nguyễn Nhân Thành Long.
+"""qc_hoso.py — TODO-1, TODO-2 và (+) danh tính nâng cao (phần hồ sơ). Phụ trách: Nguyễn Nhân Thành Long.
 
 Mỗi hàm nhận L (lô đã nạp bằng nap_lo) và flag (hàm ghi cờ của kiem_cabin).
 """
+import re
 from collections import Counter, defaultdict
 
 O_TICK = ("muc_dich", "du_lieu", "thoi_han", "rut_lai", "lien_he", "don_vi")
@@ -81,3 +82,38 @@ def todo2_chia_tap_ma_tran(L, flag):
             if n < mt["muc_tieu_moi_o"]:
                 flag("hoso", "ma_tran", f"{pk}|{light}", "o_thieu", "tb", "Ô 1",
                      f"{n} clip thật < mục tiêu {mt['muc_tieu_moi_o']}")
+
+
+# ---------- (+) danh tính nâng cao ----------
+# Checker cơ bản đã bắt "Ho_Ten" viết hoa và ghi chú có chữ GPS. Phần này chỉ bắt
+# những gì checker cơ bản bỏ lọt, để không cờ hai lần cùng một lỗi.
+HO_PHO_BIEN = ("nguyen|tran|le|pham|hoang|huynh|phan|vu|vo|dang|bui|do|ho|ngo|duong|ly|"
+               "dinh|truong|lam|mai|trinh|ta|cao|luong")
+# họ đứng đầu tên file + 1–2 tên đệm/tên, rồi hết tên hoặc gặp "_" (vd tran.thi.binh_dms03)
+TEN_THUONG = re.compile(rf"^(?:{HO_PHO_BIEN})[._-][a-z]+(?:[._-][a-z]+)?(?=_|$)")
+TEN_CO_BAN = re.compile(r"[A-Z][a-z]+_[A-Z][a-z]+")
+TOA_DO = re.compile(r"-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}")
+BIEN_SO = re.compile(r"(?<![0-9A-Za-z])\d{2}[A-Z]{1,2}\d?-\d{3}\.?\d{2}(?![0-9])")
+
+
+def tuychon_danh_tinh_nang_cao(L, flag):
+    for r in L["manifest"]:
+        f, gc = r["file"], r["ghi_chu"]
+        ten_file = f.rsplit(".", 1)[0]
+        # tên thật viết thường kiểu tran.thi.binh_... (bản viết hoa đã có cờ danh_tinh)
+        if not TEN_CO_BAN.search(ten_file):
+            m = TEN_THUONG.search(ten_file)
+            if m:
+                flag("hoso", f, "file", "danh_tinh_ten_nang_cao", "cao", "Ô 2",
+                     f"tên file có dạng họ tên viết thường: {m.group(0)!r}")
+        # toạ độ không kèm chữ GPS. "GPS tắt" không có toạ độ thì không lộ vị trí.
+        m = TOA_DO.search(gc)
+        if m and "gps" not in gc.lower():
+            flag("hoso", f, "ghi_chu", "danh_tinh_gps_nang_cao", "cao", "Ô 2",
+                 f"ghi chú có toạ độ không kèm chữ GPS: {m.group(0)!r}")
+        # biển số xe (định dạng VN, ví dụ 30A-512.34)
+        for cot, txt in (("file", ten_file), ("ghi_chu", gc)):
+            m = BIEN_SO.search(txt)
+            if m:
+                flag("hoso", f, cot, "danh_tinh_bien_so", "cao", "Ô 2",
+                     f"{cot} có biển số xe: {m.group(0)!r}")

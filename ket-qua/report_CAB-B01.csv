@@ -52,6 +52,9 @@ oms,23,ann=160,pose_dao_lr,tb,Bài 4,"Thứ tự trái/phải trên ảnh sai �
 oms,26,ann=180,pose_occ_out,cao,Bài 4,Điểm vừa Occluded vừa Outside: [14]
 oms,28,ann=194,pose_thieu_scope,tb,Bài 4,"Còn mốc đầu, dưới 6 điểm Visible nhưng thiếu UNCERTAIN_SCOPE"
 oms,31,ann=206,thieu_pose,cao,Bài 4,Person thiếu toàn bộ skeleton
+hoso,cab_2078.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,"ghi chú có toạ độ không kèm chữ GPS: '21.0131, 105.7768'"
+hoso,tran.thi.binh_dms03.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,tên file có dạng họ tên viết thường: 'tran.thi.binh'
+hoso,cab_2276.mp4,ghi_chu,danh_tinh_bien_so,cao,Ô 2,ghi_chu có biển số xe: '30A-512.34'
 oms,3,ann=18,seat_theo_hong,tb,Bài 1,"Nhãn S5, trung điểm hông nằm trong vùng S4"
 oms,10,ann=63,ghe_tre_khong_tre,thap,Bài 1,Chưa thấy tâm box trẻ trong ghế; xem ảnh phân biệt ghế trống và thiếu nhãn
 oms,15,ann=107,seat_theo_hong,tb,Bài 1,"Nhãn S5, trung điểm hông nằm trong vùng S4"
