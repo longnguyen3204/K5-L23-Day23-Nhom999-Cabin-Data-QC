@@ -1,4 +1,4 @@
-﻿# Báo cáo cá nhân · Day 23
+# Báo cáo cá nhân · Day 23
 
 - MSSV: 2A202604044
 - Họ và tên: Cao Quý Bình
@@ -6,10 +6,10 @@
 
 ## Phần việc và bằng chứng
 
-Phụ trách DMS: triển khai TODO-3, TODO-4 và TODO-5 trong src/qc_dms.py, đồng thời nối các hàm vào src/kiem_cabin.py. Checker đối chiếu event với nhãn từng frame, kiểm tra giá trị nhãn, tính EAR theo từng clip, và rà cấu trúc Facial Landmark 50 gồm ID trùng trong group, skeleton thiếu, Occluded + Outside và trái/phải theo ảnh.
+Phụ trách DMS: triển khai TODO-3, TODO-4 và TODO-5 trong src/qc_dms.py, nối các hàm vào src/kiem_cabin.py, sửa các cờ phụ cho event đảo/quá ngắn và gộp giá trị gaze không hợp lệ theo đoạn. Checker đối chiếu event với nhãn từng frame, tính EAR theo từng clip, và rà ID trùng trong group, skeleton thiếu, Occluded + Outside và trái/phải theo ảnh.
 
-Trên lô CAB-L01, report đạt precision 88,0% và recall 84,6% cho toàn script sau khi tích hợp các phần của nhóm. Trên CAB-B01, checker phát hiện 22 cờ DMS trong tổng 52 cờ. Tôi đã chọn và mở 7 ảnh DMS đại diện, ghi bằng chứng và hướng xử lý tại ket-qua/issue_list.csv (I-D01–I-D07), ảnh lưu trong ket-qua/issue/. Các cờ gồm event thiếu/đảo khoảng/quá ngắn, nhãn gaze không hợp lệ, EAR lệch nhãn và thiếu skeleton.
+Sau khi tích hợp OMS và hồ sơ trên nhánh main, lô luyện đạt precision 96,3%, recall 100% cho phần bắt buộc. Lô CAB-B01 hiện có 16 cờ DMS; issue DMS I-D01–I-D07 có bằng chứng ảnh/video trong ket-qua/issue/ và chi tiết tại ket-qua/issue_list.csv.
 
 ## Điều rút ra
 
-EAR thấp chỉ là dấu hiệu cần rà soát. Với I-D07, biểu đồ cho thấy EAR mắt trái thấp khi nhãn frame là open, nhưng cần xem video từng frame để phân biệt nhãn mắt sai với landmark sai. Tương tự, cờ thiếu event cần so khoảng event với frame thật; không nên sửa hàng loạt chỉ dựa trên cờ của script.
+EAR thấp không tự chứng minh nhãn eye sai. Ở I-D07, tôi mở cab_1003 tại frame 154, 160, 165 và 171. Người tham gia đeo kính; phản quang che mắt trái làm landmark 14–21 co cụm và EAR giảm, trong khi mắt phải mở. Kết luận là sửa landmark mắt trái và giữ nhãn eye=open. Các cờ event cũng phải đối chiếu video; cờ sự kiện đảo đã được chuẩn hóa khoảng khi so nhãn frame để tránh báo thiếu event giả.

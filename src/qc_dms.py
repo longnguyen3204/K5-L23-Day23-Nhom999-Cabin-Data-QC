@@ -5,7 +5,7 @@ from statistics import median
 from cabin_chuan import GIA_TRI, SKELETON, ear_mat, runs
 
 
-def todo3_su_kien_vs_frame(L, flag):
+def todo3_su_kien_vs_frame(L, flag, gop_frame):
     """Compare event intervals with frame labels in both directions."""
     frames_by_clip = L["frames"]
     events_by_clip = L["events"]
@@ -15,12 +15,18 @@ def todo3_su_kien_vs_frame(L, flag):
 
     for clip, rows in frames_by_clip.items():
         by_number = {int(row["frame"]): row for row in rows}
+        invalid_by_field = defaultdict(list)
         for row in rows:
             frame = int(row["frame"])
             for field, allowed in valid.items():
                 if row.get(field, "") not in allowed:
-                    flag("dms", clip, str(frame), "gia_tri_khong_hop_le", "cao", "DMS",
-                         f"frame {frame}: {field}={row.get(field, '')!r}")
+                    invalid_by_field[field].append((frame, row.get(field, "")))
+        for field, bad_values in invalid_by_field.items():
+            for first, last in gop_frame([frame for frame, _ in bad_values]):
+                values = sorted({value or "<trong>" for frame, value in bad_values if first <= frame <= last})
+                pos = str(first) if first == last else f"{first}-{last}"
+                flag("dms", clip, pos, "gia_tri_khong_hop_le", "cao", "DMS",
+                     f"{field} khong hop le tai {pos}: {','.join(values)}")
 
         # Events with invalid/backwards ranges are handled by the basic checker.
         valid_events = []
@@ -28,13 +34,14 @@ def todo3_su_kien_vs_frame(L, flag):
             kind = event["event"]
             if kind not in event_types:
                 continue
-            start, end = int(event["start"]), int(event["end"])
-            if end < start:
-                continue
+            raw_start, raw_end = int(event["start"]), int(event["end"])
+            start, end = sorted((raw_start, raw_end))
             valid_events.append((kind, start, end, event))
             segment = [by_number[f] for f in range(start, end + 1) if f in by_number]
             field, value = event_types[kind], wanted_value[kind]
-            if segment:
+            # The basic checker already flags an event shorter than its minimum;
+            # avoid producing a second, misleading event/frame mismatch for it.
+            if segment and end - start + 1 >= {"eyes_closed": 16, "yawn": 30, "phone": 30}[kind]:
                 matching = sum(r.get(field) == value for r in segment)
                 conflict = kind == "eyes_closed" and any(r.get("eye") == "open" for r in segment)
                 if conflict or (kind != "eyes_closed" and matching * 2 < len(segment)):

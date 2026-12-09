@@ -1,34 +1,34 @@
-﻿# Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
+# Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
 
-Người lập: Cao Quý Bình (2A202604044) · Ngày: 09/12/2026 · Guideline: Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra
+Người lập: Cao Quý Bình · Ngày: 09/12/2026 · Guideline: Day21-DMS và Day22-OMS
 
 ## 1. Máy quét gì
 
 | Phần | Số mục quét | Số cờ | Cờ mức cao |
 |---|---:|---:|---:|
-| Hồ sơ (manifest, phiếu, chia tập, ma trận) | 354 dòng manifest cùng bảng phiếu/chia tập/ma trận | 27 | 24 |
-| DMS (frame, sự kiện, Bài 3) | 8 clip / 2.880 frame | 22 | 18 |
-| OMS (Bài 1, 2, 4) | 40 ảnh / 264 annotation | 3 | 3 |
-| **Tổng** | — | **52** | **45** |
+| Hồ sơ (manifest, phiếu, chia tập, ma trận) | 354 dòng manifest cùng bảng liên quan | 27 | 24 |
+| DMS (frame, sự kiện, Bài 3) | 8 clip / 2.880 frame | 16 | 12 |
+| OMS (Bài 1, 2, 4) | 40 ảnh / 264 annotation | 20 | 6 |
+| **Tổng** | — | **63** | **42** |
 
-Các cờ còn lại ở mức trung bình: 7. DMS gồm sự kiện đảo khoảng, sự kiện quá ngắn, sự kiện lệch/thiếu so với nhãn frame, giá trị nhãn ngoài schema, EAR lệch nhãn, trùng ID điểm, thiếu skeleton, Occluded + Outside, đảo trái/phải và hai event cùng loại chồng lấn.
+Còn 16 cờ mức trung bình và 5 cờ mức thấp. Report được tạo lại sau khi gộp main và sửa checker. Tổng hiện tại là 63; con số 69 trước đó tính 5 frame gaze lỗi thành 5 cờ và còn hai cờ phụ phát sinh từ event đảo/quá ngắn. Bản hiện tại gộp gaze lỗi thành đoạn 300–304 và không phát sinh hai cờ phụ đó.
 
 ## 2. Người xem gì
 
-- Đã mở 10 ảnh minh chứng: 7 cờ DMS (I-D01–I-D07) và cả 3 cờ OMS mức cao (I-O01–I-O03). Đã đối chiếu các cờ hồ sơ I-H01–I-H12 với manifest, phiếu đồng ý, chia tập và mục tiêu ma trận.
-- Trong 10 ảnh DMS/OMS đã xem, 10 mục có dấu hiệu lỗi thật; các lỗi cấu trúc DMS và thuộc tính OMS được xác nhận trực tiếp từ bảng nguồn. I-D07 cần mở video để quyết định nhãn mắt hay landmark sai; ảnh biểu đồ chỉ xác nhận EAR thấp so với baseline clip.
-- Mẫu mở ảnh được chọn theo các nhóm lỗi khác nhau, không phải mẫu ngẫu nhiên. Chưa kiểm tra mẫu không bị gắn cờ nên chưa ước lượng được tỷ lệ lỗi bỏ lọt hay precision đại diện cho toàn lô.
+- Đã rà 7 issue DMS I-D01–I-D07 bằng ảnh/biểu đồ và mở clip cab_1003 tại frame 154, 160, 165, 171. Đã đối chiếu 20 issue OMS I-O01–I-O10 và I-O13–I-O22 theo ảnh của phụ trách OMS. 12 nhóm issue hồ sơ I-H01–I-H12 được đối chiếu với bảng nguồn.
+- Trong 27 issue DMS/OMS có ảnh, 23 mục được xác định là lỗi thật và 4 mục là hợp lệ; precision của mẫu ảnh này là 85,2%. Đây là mẫu chọn theo cờ, không đại diện toàn lô. Chưa lấy mẫu ngẫu nhiên các mục không bị cờ nên chưa ước lượng recall/lỗi lọt.
+- Kết luận I-D07: cab_1003 thuộc người đeo kính. Mắt phải nhìn thấy mở; phản quang che mắt trái, các landmark 14–21 co cụm lên vùng lóe sáng trong các frame đã mở, khiến EAR thấp. Giữ nhãn eye=open và sửa landmark mắt trái; không sửa nhãn eye thành closed.
 
-Ảnh DMS và OMS được lưu trong ket-qua/issue/; mỗi dòng I-D01–I-D07 và I-O01–I-O03 trỏ tới ảnh tương ứng. Với các cờ hồ sơ, bằng chứng là tên bảng, dòng/khóa và cột liên quan trong issue_list.csv.
+Ảnh DMS/OMS và tham chiếu frame nằm trong ket-qua/issue/. Issue hồ sơ trỏ tới bảng, khóa/dòng và cột cần kiểm tra trong ket-qua/issue_list.csv.
 
 ## 3. Rủi ro đã biết
 
-- Script chỉ kiểm tra quy tắc cấu trúc và quan hệ nhãn đã mã hóa; không thay thế việc xem toàn bộ clip/ảnh. Các trường hợp vị trí landmark sai nhưng vẫn đủ schema, event đặt sai ranh giới nhưng vẫn phủ một phần, và box/nhãn OMS không hợp lý về hình học có thể bị bỏ lọt.
-- EAR là cờ rà soát: EAR thấp có thể do nhãn eye sai hoặc landmark sai. Cần mở clip theo từng frame trước khi sửa. Bộ checker danh tính cơ bản cũng bắt nhầm ghi chú “GPS tắt” ở I-H12; giữ nguyên ghi chú vì không chứa tọa độ.
-- Chưa lấy mẫu ngẫu nhiên các dòng không bị gắn cờ; chưa có cơ sở định lượng recall trên lô CAB-B01.
+- Checker chỉ rà quy tắc cấu trúc và quan hệ nhãn đã mã hóa. Landmark sai vị trí nhưng vẫn đủ schema, event lệch ranh giới nhưng còn phủ một phần, hoặc box OMS lỏng có thể lọt.
+- Các cờ EAR vẫn cần mở video để tách lỗi eye label khỏi landmark. Quy tắc tùy chọn ghe_tre_khong_tre tạo các ứng viên ghế trẻ em trống; bốn trường hợp đã được đánh dấu hợp lệ trong issue-list, cần giữ quyết định theo ảnh.
+- Checker danh tính cơ bản vẫn bắt nhầm ghi chú “GPS tắt” không có tọa độ tại I-H12; giữ nguyên ghi chú.
 
 ## 4. Quyết định lô: Release / Hold / Rework
 
 - **Quyết định: HOLD.**
-- Lý do: các vấn đề hồ sơ/đồng ý và quyền riêng tư cần xử lý trước khi sử dụng; xem I-H01–I-H06, I-H10–I-H11. Còn rò rỉ người giữa train/test và synthetic trong test tại I-H07–I-H08; ma trận thiếu phủ tại I-H09. DMS/OMS cần xử lý các mục lỗi thật I-D01–I-D06 và I-O01–I-O03; xác minh EAR theo video ở I-D07.
-- Việc phải xong trước khi chuyển tiếp: giữ các clip thiếu/sai phiếu và dữ liệu của người đã rút khỏi mọi luồng sử dụng; khắc phục tên/tọa độ nhận dạng, chia tập và ô ma trận; sửa nhãn DMS/OMS theo bằng chứng từng frame/ảnh; sau đó chạy lại checker, lấy mẫu cả dòng bị cờ và không bị cờ, rồi mới cân nhắc Release.
+- Lý do: các vấn đề phiếu/đồng ý và quyền riêng tư tại I-H01–I-H06, I-H10–I-H11; rò rỉ người và synthetic trong test tại I-H07–I-H08; thiếu phủ ma trận tại I-H09. Cần sửa các lỗi DMS I-D01–I-D06, xử lý landmark I-D07 và khắc phục các lỗi OMS đã xác nhận trong I-O01–I-O10, I-O13, I-O15–I-O16, I-O18–I-O19, I-O21.
+- Trước khi chuyển tiếp, giữ dữ liệu thiếu/sai phiếu và dữ liệu đã rút khỏi mọi luồng sử dụng; khắc phục thông tin nhận dạng, chia tập, ô ma trận và nhãn DMS/OMS theo từng bằng chứng. Sau đó chạy lại report và lấy mẫu cả mục bị cờ lẫn không bị cờ rồi mới cân nhắc Release.

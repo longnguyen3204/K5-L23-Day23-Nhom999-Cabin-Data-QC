@@ -33,15 +33,9 @@ hoso,ma_tran,khau_trang|nang_gat,o_thieu,tb,Ô 1,0 clip thật < mục tiêu 10
 hoso,ma_tran,khau_trang|ham,o_thieu,tb,Ô 1,8 clip thật < mục tiêu 10
 dms,cab_1001,286-348,su_kien_vs_frame,cao,DMS,row 3: yawn khong khop nhan mouth
 dms,cab_1001,226-288,frame_thieu_su_kien,cao,DMS,"mouth=yawn lien tuc 63 frame, thieu yawn"
-dms,cab_1002,120-269,frame_thieu_su_kien,cao,DMS,"gaze=phone lien tuc 150 frame, thieu phone"
 dms,cab_1003,230-277,frame_thieu_su_kien,cao,DMS,"eye=closed lien tuc 48 frame, thieu eyes_closed"
-dms,cab_1004,300,gia_tri_khong_hop_le,cao,DMS,frame 300: gaze=''
-dms,cab_1004,301,gia_tri_khong_hop_le,cao,DMS,frame 301: gaze=''
-dms,cab_1004,302,gia_tri_khong_hop_le,cao,DMS,frame 302: gaze=''
-dms,cab_1004,303,gia_tri_khong_hop_le,cao,DMS,frame 303: gaze=''
-dms,cab_1004,304,gia_tri_khong_hop_le,cao,DMS,frame 304: gaze=''
+dms,cab_1004,300-304,gia_tri_khong_hop_le,cao,DMS,gaze khong hop le tai 300-304: <trong>
 dms,cab_1004,70-109,su_kien_vs_frame,cao,DMS,row 6: eyes_closed khong khop nhan eye
-dms,cab_1005,141-146,su_kien_vs_frame,cao,DMS,row 8: eyes_closed khong khop nhan eye
 dms,cab_1007,156-194,su_kien_vs_frame,cao,DMS,row 10: eyes_closed khong khop nhan eye
 dms,cab_1007,156-185,chong_lan,tb,DMS,event rows 9/10: eyes_closed/eyes_closed
 dms,cab_1003,154-171,ear_vs_nhan,tb,DMS x Bai 3,mattrai: EAR duoi 45% baseline open cua clip (0.210)
@@ -51,3 +45,20 @@ dms,cab_1002,30-60,dao_trai_phai,cao,Bai 3,"dao theo anh: longmay,mat"
 dms,cab_1005,200-209,trung_point_id,cao,Bai 3,point_id lap: [20]
 dms,cab_1006,20-80,thieu_skeleton,cao,Bai 3,skeleton khong co diem: longmayphai
 dms,cab_1006,220-230,occ_va_out,cao,Bai 3,point [27]: occluded va outside
+oms,17,ann=117,thieu_mat_na,cao,Bài 2,"S2: belt=fastened, thiếu mặt nạ dây chéo"
+oms,19,ann=131;132,mat_na_trung,tb,Bài 2,Phần giao chiếm 91.6% mặt nạ nhỏ hơn
+oms,21,ann=145;146,mat_na_phu_tay,tb,Bài 2,S1: mặt nạ 146 phủ điểm cổ tay [10] của person 145
+oms,23,ann=160,pose_dao_lr,tb,Bài 4,"Thứ tự trái/phải trên ảnh sai ở cặp 6/7, 12/13"
+oms,26,ann=180,pose_occ_out,cao,Bài 4,Điểm vừa Occluded vừa Outside: [14]
+oms,28,ann=194,pose_thieu_scope,tb,Bài 4,"Còn mốc đầu, dưới 6 điểm Visible nhưng thiếu UNCERTAIN_SCOPE"
+oms,31,ann=206,thieu_pose,cao,Bài 4,Person thiếu toàn bộ skeleton
+oms,3,ann=18,seat_theo_hong,tb,Bài 1,"Nhãn S5, trung điểm hông nằm trong vùng S4"
+oms,10,ann=63,ghe_tre_khong_tre,thap,Bài 1,Chưa thấy tâm box trẻ trong ghế; xem ảnh phân biệt ghế trống và thiếu nhãn
+oms,15,ann=107,seat_theo_hong,tb,Bài 1,"Nhãn S5, trung điểm hông nằm trong vùng S4"
+oms,15,ann=106;107,ghe_tre_lech,tb,Bài 1,"Trẻ có tâm box ở child_seat S4, nhãn person là S5"
+oms,18,ann=128,ghe_tre_khong_tre,thap,Bài 1,Chưa thấy tâm box trẻ trong ghế; xem ảnh phân biệt ghế trống và thiếu nhãn
+oms,33,ann=219,belt_khong_can_cu,tb,Bài 1,Hai vai không Visible; mở ảnh để xác minh căn cứ belt=fastened
+oms,36,ann=237,ghe_tre_khong_tre,thap,Bài 1,Chưa thấy tâm box trẻ trong ghế; xem ảnh phân biệt ghế trống và thiếu nhãn
+oms,37,ann=242,ghe_tre_khong_tre,thap,Bài 1,Chưa thấy tâm box trẻ trong ghế; xem ảnh phân biệt ghế trống và thiếu nhãn
+oms,38,ann=246,seat_theo_hong,tb,Bài 1,"Nhãn S4, trung điểm hông nằm trong vùng S3"
+oms,39,ann=257,ghe_tre_khong_tre,thap,Bài 1,Chưa thấy tâm box trẻ trong ghế; xem ảnh phân biệt ghế trống và thiếu nhãn
