@@ -24,6 +24,21 @@ def _visible(point):
     )
 
 
+def _shoulders_unseen(pose):
+    return bool(pose) and not any(_visible(pose.get(n)) for n in (6, 7))
+
+
+def _ratio_inside(inner, outer):
+    """Tỷ lệ diện tích bbox COCO inner nằm trong bbox outer."""
+    x, y, w, h = inner
+    ox, oy, ow, oh = outer
+    if w <= 0 or h <= 0:
+        return 0.0
+    width = max(0, min(x + w, ox + ow) - max(x, ox))
+    height = max(0, min(y + h, oy + oh) - max(y, oy))
+    return width * height / (w * h)
+
+
 def _mask(ann, size):
     mask = Image.new("1", size)
     draw = ImageDraw.Draw(mask)
@@ -37,8 +52,11 @@ def todo6_bai2_mat_na(L, flag):
     sizes = {im["id"]: (im["width"], im["height"]) for im in L["coco"]["images"]}
     names = L["ten_lop"]
     for img, anns in L["anh"].items():
+        people = list(_people(anns, names))
+        occupied_seats = {person.get("attributes", {}).get("seat") for person in people}
         masks = []
         diagonals = defaultdict(list)
+        unassigned_diagonal_boxes = []
         for ann in anns:
             if names[ann["category_id"]] != "seatbelt":
                 continue
@@ -49,18 +67,26 @@ def todo6_bai2_mat_na(L, flag):
             masks.append((ann["id"], mask, area))
             attrs = ann.get("attributes", {})
             if attrs.get("part") == "diagonal":
-                diagonals[attrs.get("seat")].append((ann["id"], mask))
+                seat = attrs.get("seat")
+                diagonals[seat].append((ann["id"], mask))
+                if seat in GHE and seat not in occupied_seats:
+                    unassigned_diagonal_boxes.append(ann["bbox"])
 
-        for person in _people(anns, names):
+        for person in people:
             attrs = person.get("attributes", {})
             seat = attrs.get("seat")
             if seat not in GHE:
                 continue
             pid = person["id"]
+            pose = L["pose"].get(pid, {})
             if attrs.get("belt") == "fastened" and not diagonals.get(seat):
+                if _shoulders_unseen(pose):
+                    continue
+                # Dây ở ghế chưa có person nhưng nằm trong box gợi ý lệch nhãn ghế.
+                if any(_ratio_inside(box, person["bbox"]) >= 0.5 for box in unassigned_diagonal_boxes):
+                    continue
                 _flag(flag, img, [pid], "thieu_mat_na", "cao", "Bài 2",
                       f"{seat}: belt=fastened, thiếu mặt nạ dây chéo")
-            pose = L["pose"].get(pid, {})
             for mid, mask in diagonals.get(seat, ()):
                 covered = []
                 for point in (10, 11):
@@ -136,7 +162,7 @@ def tuychon_oms_nang_cao(L, flag):
                 if len(seats) == 1 and seats[0] != attrs["seat"]:
                     _flag(flag, img, [pid], "seat_theo_hong", "tb", "Bài 1",
                           f"Nhãn {attrs['seat']}, trung điểm hông nằm trong vùng {seats[0]}")
-            if pose and attrs.get("belt") == "fastened" and not any(_visible(pose.get(n)) for n in (6, 7)):
+            if attrs.get("belt") == "fastened" and _shoulders_unseen(pose):
                 _flag(flag, img, [pid], "belt_khong_can_cu", "tb", "Bài 1",
                       "Hai vai không Visible; mở ảnh để xác minh căn cứ belt=fastened")
 

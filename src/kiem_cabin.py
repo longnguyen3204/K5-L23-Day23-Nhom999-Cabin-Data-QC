@@ -23,11 +23,12 @@ chạy thử trên dòng sai cố ý và dòng đúng trước khi tin; không d
 import argparse, csv, json, math, os, re, statistics
 from collections import Counter, defaultdict
 
+import qc_oms
+
 from cabin_chuan import (GIA_TRI, SU_KIEN, SO_FRAME_TOI_THIEU, SKELETON, EAR_DIEM, GHE,
                          THUOC_TINH_PERSON, CAP_POSE, MOC_DAU, NGUONG_POSE_VISIBLE,
                          doc_csv, ear_mat, mar, runs, doc_coco)
-import qc_hoso
-import qc_oms
+import qc_hoso  # mô-đun hồ sơ (Long). DMS (Bình) và OMS (Trường) thêm qc_dms / qc_oms khi xong
 
 FLAGS = []
 def flag(phan, doi_tuong, vi_tri, quy_tac, muc, bai, chi_tiet):
