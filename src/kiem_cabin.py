@@ -28,7 +28,7 @@ import qc_oms
 from cabin_chuan import (GIA_TRI, SU_KIEN, SO_FRAME_TOI_THIEU, SKELETON, EAR_DIEM, GHE,
                          THUOC_TINH_PERSON, CAP_POSE, MOC_DAU, NGUONG_POSE_VISIBLE,
                          doc_csv, ear_mat, mar, runs, doc_coco)
-import qc_hoso  # mô-đun hồ sơ (Long). DMS (Bình) và OMS (Trường) thêm qc_dms / qc_oms khi xong
+import qc_hoso  # mô-đun của nhóm: hồ sơ (Long), DMS (Bình), OMS (Trường)
 import qc_dms
 
 FLAGS = []

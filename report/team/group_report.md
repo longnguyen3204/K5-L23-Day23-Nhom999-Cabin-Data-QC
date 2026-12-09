@@ -1,6 +1,6 @@
 # Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
 
-Người lập: Cao Quý Bình · Ngày: 09/12/2026 · Guideline: Day21-DMS và Day22-OMS
+Người lập: Nguyễn Nhân Thành Long (tổng hợp; bản nháp: Cao Quý Bình) · Ngày: 09/12/2026 · Guideline: Day21-DMS và Day22-OMS
 
 ## 1. Máy quét gì
 
